@@ -1,6 +1,10 @@
-# 🤖 Robot-Shop Microservices Deployment on Amazon EKS (2025 Edition)
+# 🤖 Robot-Shop Microservices Deployment on Amazon EKS
 
-This repository contains a complete, production-ready deployment of the **Robot-Shop** microservices application on **Amazon Elastic Kubernetes Service (EKS)** using:
+> **Project status:** This is a hands-on learning/demo deployment, not a production-ready reference architecture. The chart uses single replicas for most services, includes legacy components, and needs workload-specific security, availability, backup, and operational work before production use. The screenshots document a previous deployment; they do not prove that the current repository has been deployed or tested.
+
+> **Cost warning:** EKS clusters, EC2 worker nodes, load balancers, EBS volumes, public IPv4 addresses, and data transfer can incur charges. The EC2 free tier does not make an EKS environment free. Review current AWS pricing and delete resources when finished.
+
+This repository contains a learning deployment of the **Robot-Shop** microservices application on **Amazon Elastic Kubernetes Service (EKS)** using:
 
 - AWS Load Balancer Controller (ALB Ingress)
 - IAM Roles for Service Accounts (IRSA)
@@ -32,7 +36,7 @@ Ideal for:
 - DevOps Engineers  
 - Solutions Architects  
 - SAA-C03 / DVA / DevOps Pro learners  
-- Anyone building production workloads on AWS
+- Anyone learning Kubernetes and AWS infrastructure
 
 ------
 
@@ -80,7 +84,7 @@ eksctl create cluster \
   --name my-cluster \
   --region eu-west-3 \
   --nodegroup-name my-nodegroup \
-  --node-type t3.small \
+  --node-type t3.medium \
   --nodes 3 \
   --nodes-min 2 \
   --nodes-max 3
@@ -89,10 +93,8 @@ This will create an EKS Cluster along with the node-group
 
 <img width="1158" height="724" alt="Screenshot 2025-12-13 at 10 57 21" src="https://github.com/user-attachments/assets/cd6fa3fe-142c-46b3-92dd-3e332f5188bc" />
 
-Why t3.small?
-To stay within the free tier
-
-For more pods capacity, i used 3 nodes as desired and 3 nodes as maximum (for development exnvironment). In production max should be above desires, say 5.
+Why t3.medium?
+This is an example starting point for a small learning cluster. Choose instance size and node count based on the resource requests of the workloads you actually deploy; a larger instance type increases cost. The example uses three nodes with a maximum of three for a bounded development environment. It is not a production sizing recommendation.
 
 -------
 # 🔐 Step 2 — Associate IAM OIDC Provider
@@ -211,7 +213,7 @@ eksctl create addon \
 
 ```bash
 git clone https://github.com/Dekasrepo/Robot-Shop-Microservices-Deployment-on-Amazon-EKS-2025-Edition-.git
-cd RobotShop-Project/EKS/helm
+cd Robot-Shop-Microservices-Deployment-on-Amazon-EKS-2025-Edition-/EKS/helm
 
 kubectl create namespace robot-shop
 helm install robot-shop --namespace robot-shop .
@@ -301,12 +303,13 @@ Solution: use t3.medium and at least 3 nodes.
 
 # 🎉 Deployment Complete
 
-You now have a fully working EKS cluster with:
-Microservices running in Kubernetes
-ALB routing external traffic
-Automated IAM via IRSA
-Persistent storage driver
-Production-grade networking
+You should now have the components configured for the learning deployment:
+- Robot-Shop microservices running in Kubernetes
+- ALB ingress routing
+- IAM integration through IRSA
+- EBS CSI storage integration
+
+Verify the actual cluster state with `kubectl get pods,services,ingress -n robot-shop` and check controller and pod events before treating the deployment as successful.
 
 --------
 # 📫 Author
